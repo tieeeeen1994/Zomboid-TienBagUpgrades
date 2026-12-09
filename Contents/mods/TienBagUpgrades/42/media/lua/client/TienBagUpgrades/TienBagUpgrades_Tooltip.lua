@@ -92,10 +92,13 @@ local originalRender = ISToolTipInv.render
 
 function ISToolTipInv:render()
     local lines = linesFor(self.item)
+    if not lines then return originalRender(self) end
+    -- Vanilla sets the panel's height on every frame it draws the tooltip. Left at 0, nothing drew it: a
+    -- context menu is open, or another mod hides it (Immersive Looting B42 hides unsearched bags'
+    -- tooltips), and the lines must not show either.
+    self:setHeight(0)
     originalRender(self)
-    if not lines then return end
-    -- Vanilla draws nothing while a context menu is open.
-    if ISContextMenu.instance and ISContextMenu.instance.visibleCheck then return end
+    if self.height <= 0 then return end
     local tooltip = self.tooltip
     if not tooltip then return end
 

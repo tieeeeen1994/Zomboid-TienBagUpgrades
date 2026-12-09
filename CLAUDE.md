@@ -52,7 +52,11 @@ folder; its Hide & Tarp Fanny Packs extension (3801558401) is folded in. Engine 
 - `client/.../TienBagUpgrades_Tooltip.lua`: after the whole render chain, extends the panel down (paints over
   the old bottom border, redraws the border), draws the lines, then sets the ObjectTooltip's height to the panel's
   so Plysken Attachments Reborn's slot box (drawn next frame at `tooltip:getHeight()`) starts below them, in either
-  load order. No method swapping (that broke when Plysken's own `setHeight` call came first). Lines cached per item
+  load order. No method swapping (that broke when Plysken's own `setHeight` call came first). The panel's height is
+  set to 0 before the chain and the lines are drawn only if something set it again (vanilla does on every frame it
+  draws): Immersive Looting B42 (3778403732, sandbox `HideContainerItemTooltips`) skips the rest of the chain for a
+  bag whose contents are unsearched, and when it was inside our wrapper the lines were drawn alone in a stale box.
+  Lines cached per item
   + numbers.
 - `server/.../TienBagUpgrades_Server.lua`: loot at `OnPreDistributionMerge`; `IsoWorld.init` fires the
   merge events **before** `SandboxOptions.load` and then `ItemPickerJava.Parse` with no event between, so

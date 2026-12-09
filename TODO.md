@@ -27,6 +27,9 @@ Single player (`-debug` for spawning items):
 5d. With Plysken Attachments Reborn, loaded before this mod and then after it: hover an upgraded backpack that
    has attachment slots; the upgrade lines sit right under the bag's text and Plysken's attachment slot box under
    them, nothing overlapping, in both orders.
+5e. With Immersive Looting B42: Search & Reveal, loaded before this mod and then after it: hover an upgraded bag
+   lying in an unsearched container: no tooltip at all (no lone box with upgrade lines). Search it: the normal
+   tooltip with the upgrade lines. Right-click a bag: no upgrade lines while the menu is open.
 6. Craft a Cloth Bag Upgrade with a fanny pack holding an item: the full pack is not accepted.
    Hide and Tarp fanny packs are accepted; recipe names show translated.
 7. Change ClothCapacityPercentage, then restart (reload the save): right after joining, the carried
